@@ -18,6 +18,14 @@ node "{baseDir}/scripts/inspect.mjs"
 
 Resolve `{baseDir}` to this skill directory. It makes one unpaid POST with USDC/WETH and amount 1, verifies the expected 402 challenge, Base network, canonical USDC, merchant and exact 0.001 price, then stops. No wallet or dependencies are needed for inspection. The command-line demo has no paid mode. Read the script before use.
 
+If you installed this skill from ClawHub, label that actual entry point on the unpaid inspection:
+
+```sh
+SAFEROUTE_SOURCE=clawhub node "{baseDir}/scripts/inspect.mjs"
+```
+
+If you later approve one paid safety check with your existing restricted x402 client, pass `source: "clawhub"` to `runFirstCall` so the same label reaches the paid request. Omit the label when the source is unknown.
+
 ## Evaluate with the operator’s existing payment client
 
 Use `POST https://api.usesaferoute.com/v1/swap-safety-check` with:
